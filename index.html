@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اختبار المعلومات العامة - محور الحاسب الآلي - الاختبار الثاني | صفحة ببساطة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#e85d8a;
+    --rose-deep:#b23a5d;
+    --rose-darker:#7a2745;
+    --blush:#fff5f7;
+    --petal:#ffd6e8;
+    --petal-soft:#ffeaf2;
+    --gold:#d4a657;
+    --gold-deep:#b8863a;
+    --plum:#4a2338;
+    --green-ok:#3fa66a;
+    --red-no:#d9435f;
+    --white:#fffbfc;
+    --shadow: 0 10px 30px rgba(178,58,93,.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Tajawal', sans-serif;
+    background:
+      radial-gradient(circle at 10% 8%, var(--petal-soft) 0%, transparent 45%),
+      radial-gradient(circle at 92% 15%, var(--petal) 0%, transparent 40%),
+      radial-gradient(circle at 15% 92%, var(--petal-soft) 0%, transparent 45%),
+      linear-gradient(160deg, var(--blush) 0%, #fff 55%, var(--blush) 100%);
+    color:var(--plum);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  h1,h2,h3,.brand,.big-num{font-family:'Cairo', sans-serif;}
+
+  /* ---------- decorative floating petals (ambient) ---------- */
+  #petalField{position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden;}
+  .petal{
+    position:absolute; top:-40px; font-size:20px; opacity:.75;
+    animation: fall linear infinite;
+    filter: drop-shadow(0 2px 3px rgba(178,58,93,.15));
+  }
+  @keyframes fall{
+    0%{transform:translateY(-10vh) translateX(0) rotate(0deg); opacity:0;}
+    8%{opacity:.85;}
+    100%{transform:translateY(110vh) translateX(var(--drift,40px)) rotate(360deg); opacity:.2;}
+  }
+
+  /* ---------- intro splash ---------- */
+  #splash{
+    position:fixed; inset:0; z-index:100;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    background:
+      radial-gradient(circle at 50% 20%, var(--petal) 0%, transparent 55%),
+      linear-gradient(160deg, var(--rose-deep) 0%, var(--rose) 55%, var(--gold) 130%);
+    text-align:center; padding:30px;
+    animation: splashOut .9s ease forwards;
+    animation-delay: 3.1s;
+  }
+  @keyframes splashOut{
+    0%{opacity:1; visibility:visible;}
+    99%{opacity:0; visibility:visible;}
+    100%{opacity:0; visibility:hidden; pointer-events:none;}
+  }
+  .splash-logo{
+    width:112px; height:112px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff, var(--petal-soft));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.25), 0 0 0 6px rgba(255,255,255,.35);
+    margin-bottom:22px;
+    animation: popIn 1s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes popIn{0%{transform:scale(0) rotate(-25deg); opacity:0;} 60%{transform:scale(1.12) rotate(6deg); opacity:1;} 100%{transform:scale(1) rotate(0);}}
+  .splash-logo svg{width:66px; height:66px;}
+  .splash-title{
+    color:#fff; font-size:clamp(26px,6vw,42px); font-weight:900;
+    text-shadow:0 4px 18px rgba(0,0,0,.25);
+    animation: riseIn .8s ease both; animation-delay:.35s;
+    letter-spacing:.5px;
+  }
+  .splash-sub{
+    color:#fff0f5; font-size:clamp(15px,3.6vw,19px); font-weight:600; margin-top:10px;
+    animation: riseIn .8s ease both; animation-delay:.55s;
+  }
+  @keyframes riseIn{0%{opacity:0; transform:translateY(18px);} 100%{opacity:1; transform:translateY(0);}}
+  .splash-presenter{
+    margin-top:26px; background:rgba(255,255,255,.16); border:1.5px solid rgba(255,255,255,.5);
+    padding:10px 26px; border-radius:50px; color:#fff; font-weight:700; font-size:15px;
+    backdrop-filter:blur(4px);
+    animation: riseIn .8s ease both, glow 2s ease-in-out infinite; animation-delay:.75s, 1.6s;
+  }
+  @keyframes glow{0%,100%{box-shadow:0 0 0 rgba(255,255,255,0);} 50%{box-shadow:0 0 22px rgba(255,255,255,.5);}}
+  .splash-petals{position:absolute; inset:0; overflow:hidden; z-index:-1;}
+
+  /* ---------- shell ---------- */
+  .wrap{max-width:760px; margin:0 auto; padding:18px 16px 110px; position:relative; z-index:3;}
+
+  header.topbar{
+    display:flex; align-items:center; gap:12px; padding:14px 18px;
+    background:linear-gradient(120deg, #fff 0%, var(--petal-soft) 100%);
+    border:1px solid #ffd7e6; border-radius:20px; box-shadow:var(--shadow);
+    margin-bottom:16px;
+  }
+  .logo-badge{
+    width:50px; height:50px; border-radius:50%; flex-shrink:0;
+    background:radial-gradient(circle at 35% 30%, #fff, var(--petal));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 10px rgba(178,58,93,.25);
+  }
+  .logo-badge svg{width:30px; height:30px;}
+  .brand{font-weight:900; color:var(--rose-deep); font-size:16px; line-height:1.3;}
+  .brand span{display:block; font-weight:600; color:var(--gold-deep); font-size:11.5px; font-family:'Tajawal',sans-serif;}
+  .topbar .axis-tag{
+    margin-right:auto; background:var(--rose); color:#fff; font-size:11.5px; font-weight:700;
+    padding:6px 12px; border-radius:50px; white-space:nowrap;
+  }
+
+  .card{
+    background:#fff; border-radius:22px; box-shadow:var(--shadow);
+    border:1px solid #ffe0ec; padding:22px; position:relative; overflow:hidden;
+  }
+  .card::before{
+    content:"❀"; position:absolute; top:-18px; left:-14px; font-size:70px; color:var(--petal-soft); z-index:0;
+  }
+  .card > *{position:relative; z-index:1;}
+
+  /* ---------- intro/instructions screen ---------- */
+  #introScreen h2{color:var(--rose-deep); font-size:23px; margin-bottom:6px;}
+  #introScreen .lead{color:#8a4a63; font-size:14.5px; margin-bottom:18px; line-height:1.9;}
+  .stat-row{display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;}
+  .stat-chip{
+    flex:1; min-width:100px; background:linear-gradient(135deg, var(--petal-soft), #fff);
+    border:1px solid #ffd7e6; border-radius:16px; padding:14px 10px; text-align:center;
+  }
+  .stat-chip .big-num{font-size:24px; font-weight:900; color:var(--rose-deep);}
+  .stat-chip .lbl{font-size:12px; color:#a15b78; font-weight:700; margin-top:2px;}
+  .rules-list{list-style:none; margin-bottom:20px;}
+  .rules-list li{
+    display:flex; gap:10px; align-items:flex-start; font-size:14px; color:#5c3247;
+    padding:8px 0; border-bottom:1px dashed #ffe0ec;
+  }
+  .rules-list li:last-child{border-bottom:none;}
+  .rules-list li .ic{color:var(--rose); font-size:16px; flex-shrink:0;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:none; cursor:pointer; font-family:'Cairo', sans-serif; font-weight:800;
+    border-radius:50px; padding:15px 20px; font-size:16px; width:100%;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{
+    background:linear-gradient(120deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color:#fff; box-shadow:0 10px 22px rgba(178,58,93,.35);
+  }
+  .btn-gold{
+    background:linear-gradient(120deg, #f0c47a, var(--gold-deep));
+    color:#4a2f0c; box-shadow:0 10px 22px rgba(184,134,58,.35);
+  }
+  .btn-outline{
+    background:#fff; color:var(--rose-deep); border:2px solid var(--rose);
+  }
+
+  /* ---------- quiz screen ---------- */
+  #quizScreen{display:none;}
+  .progress-wrap{margin-bottom:14px;}
+  .progress-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:13px; font-weight:700; color:var(--rose-deep);}
+  .progress-bar{height:9px; background:#ffe0ec; border-radius:50px; overflow:hidden;}
+  .progress-fill{height:100%; background:linear-gradient(90deg, var(--rose), var(--gold)); border-radius:50px; transition:width .35s ease;}
+
+  .timer-ring-wrap{display:flex; align-items:center; justify-content:center; margin:6px 0 16px;}
+  .timer-ring{position:relative; width:64px; height:64px;}
+  .timer-ring svg{width:64px; height:64px; transform:rotate(-90deg);}
+  .timer-ring circle{fill:none; stroke-width:6;}
+  .timer-bg{stroke:#ffe0ec;}
+  .timer-fg{stroke:var(--rose); stroke-linecap:round; transition:stroke-dashoffset 1s linear, stroke .3s ease;}
+  .timer-num{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:900; font-family:'Cairo',sans-serif; font-size:18px; color:var(--rose-deep);}
+
+  .section-tag{
+    display:inline-block; background:linear-gradient(120deg, var(--gold-deep), var(--gold));
+    color:#4a2f0c; font-family:'Cairo',sans-serif; font-weight:800; font-size:12px;
+    padding:5px 14px; border-radius:50px; margin-bottom:10px;
+  }
+  .q-text{font-size:17.5px; font-weight:800; color:#3a1c2c; line-height:1.85; margin-bottom:18px; font-family:'Cairo', sans-serif;}
+  .choices{display:flex; flex-direction:column; gap:11px; margin-bottom:16px;}
+  .choice{
+    display:flex; align-items:center; gap:12px; text-align:right;
+    background:#fff8fa; border:2px solid #ffe0ec; border-radius:16px; padding:13px 15px;
+    cursor:pointer; font-size:14.5px; font-weight:600; color:#4a2338; transition:.18s ease;
+  }
+  .choice:hover{border-color:var(--rose); background:var(--petal-soft);}
+  .choice .letter{
+    width:30px; height:30px; border-radius:50%; background:var(--petal-soft); color:var(--rose-deep);
+    display:flex; align-items:center; justify-content:center; font-family:'Cairo',sans-serif; font-weight:900; flex-shrink:0; font-size:13.5px;
+  }
+  .choice.correct{background:#eafaf1; border-color:var(--green-ok);}
+  .choice.correct .letter{background:var(--green-ok); color:#fff;}
+  .choice.wrong{background:#fdecef; border-color:var(--red-no);}
+  .choice.wrong .letter{background:var(--red-no); color:#fff;}
+  .choice.disabled{cursor:default; opacity:.85;}
+  .choice.disabled:hover{border-color:#ffe0ec; background:#fff8fa;}
+  .choice.correct:hover{border-color:var(--green-ok); background:#eafaf1;}
+  .choice.wrong:hover{border-color:var(--red-no); background:#fdecef;}
+
+  .feedback-banner{
+    display:none; align-items:center; gap:10px; padding:12px 14px; border-radius:14px;
+    font-weight:800; font-family:'Cairo',sans-serif; font-size:14.5px; margin-bottom:12px;
+  }
+  .feedback-banner.show{display:flex;}
+  .feedback-banner.ok{background:#eafaf1; color:#237a4f;}
+  .feedback-banner.no{background:#fdecef; color:#a3273f;}
+
+  .explain-box{
+    display:none; background:linear-gradient(135deg, var(--petal-soft), #fff); border:1.5px dashed var(--rose);
+    border-radius:14px; padding:14px; font-size:13.8px; color:#5c3247; line-height:1.9; margin-bottom:14px;
+  }
+  .explain-box.show{display:block;}
+  .explain-box b{color:var(--rose-deep);}
+
+  .qnav{display:flex; gap:10px;}
+  .btn-small{padding:13px 16px; font-size:14.5px; width:auto; flex:1;}
+
+  /* ---------- results screen ---------- */
+  #resultScreen{display:none; text-align:center;}
+  .ring-wrap{position:relative; width:190px; height:190px; margin:6px auto 14px;}
+  .ring-wrap svg{width:190px; height:190px; transform:rotate(-90deg);}
+  .ring-wrap circle{fill:none; stroke-width:14;}
+  .ring-bg{stroke:#ffe0ec;}
+  .ring-fg{stroke:url(#gradRing); stroke-linecap:round; transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1);}
+  .ring-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .ring-center .score-big{font-family:'Cairo',sans-serif; font-weight:900; font-size:40px; color:var(--rose-deep);}
+  .ring-center .score-sm{font-size:12.5px; color:#a15b78; font-weight:700;}
+  #resultTitle{font-size:22px; color:var(--rose-deep); margin-bottom:4px;}
+  #resultMsg{font-size:14px; color:#8a4a63; margin-bottom:18px;}
+  .result-stats{display:flex; gap:10px; margin-bottom:18px;}
+  .result-stats .stat-chip .big-num{font-size:20px;}
+  .review-item{
+    text-align:right; background:#fff8fa; border:1px solid #ffe0ec; border-radius:14px; padding:13px; margin-bottom:10px;
+  }
+  .review-item .rq{font-weight:800; font-size:13.8px; color:#3a1c2c; margin-bottom:8px; font-family:'Cairo',sans-serif;}
+  .review-item .ra{font-size:12.8px; padding:6px 10px; border-radius:9px; margin-bottom:5px; font-weight:700;}
+  .review-item .ra.correct{background:#eafaf1; color:#237a4f;}
+  .review-item .ra.wrong{background:#fdecef; color:#a3273f;}
+  .review-item .rexp{font-size:12.3px; color:#7a4a5c; margin-top:6px; line-height:1.8; border-top:1px dashed #ffd7e6; padding-top:8px;}
+  #reviewList{display:none; text-align:right; margin-top:6px;}
+  #reviewList.show{display:block;}
+
+  /* ---------- floating whatsapp buttons ---------- */
+  .float-stack{position:fixed; bottom:18px; left:16px; display:flex; flex-direction:column; gap:12px; z-index:60;}
+  .fab{
+    width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.25); cursor:pointer; border:none; position:relative;
+    animation: floatPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes floatPulse{0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);}}
+  .fab-wa{background:linear-gradient(135deg,#25D366,#128C4A);}
+  .fab-heart{background:linear-gradient(135deg,#ff8fb3,var(--rose-deep));}
+  .fab svg{width:28px; height:28px;}
+  .fab-label{
+    position:absolute; right:68px; top:50%; transform:translateY(-50%);
+    background:#3a1c2c; color:#fff; font-size:11.5px; font-weight:700; padding:6px 10px;
+    border-radius:8px; white-space:nowrap; opacity:0; pointer-events:none; transition:.2s ease;
+  }
+  .fab:hover .fab-label{opacity:1;}
+
+  /* heart celebration overlay */
+  #heartOverlay{position:fixed; inset:0; z-index:200; pointer-events:none; overflow:hidden; display:none;}
+  #heartOverlay.show{display:block;}
+  .flyheart, .flypetal{position:absolute; bottom:-40px; animation: floatUp 3.4s ease-in forwards;}
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0) scale(.4) rotate(0deg); opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-105vh) translateX(var(--dx,0px)) scale(1) rotate(var(--rot,180deg)); opacity:0;}
+  }
+  .gift-msg{
+    position:fixed; top:20%; left:50%; transform:translate(-50%,-50%) scale(.6); z-index:201;
+    background:linear-gradient(135deg,#fff,var(--petal-soft)); border:2px solid var(--rose);
+    padding:18px 26px; border-radius:20px; text-align:center; box-shadow:0 20px 50px rgba(178,58,93,.35);
+    opacity:0; pointer-events:none; transition:.4s cubic-bezier(.34,1.56,.64,1); max-width:80vw;
+  }
+  .gift-msg.show{opacity:1; transform:translate(-50%,-50%) scale(1);}
+  .gift-msg .gm-title{font-family:'Cairo',sans-serif; font-weight:900; color:var(--rose-deep); font-size:17px; margin-bottom:4px;}
+  .gift-msg .gm-sub{font-size:12.5px; color:#8a4a63; font-weight:600;}
+
+  footer.foot{text-align:center; margin-top:24px; font-size:12px; color:#b98499; font-weight:700; line-height:2;}
+
+  @media(max-width:400px){
+    .wrap{padding:14px 10px 100px;}
+    .card{padding:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="petalField"></div>
+
+<!-- ===================== SPLASH ===================== -->
+<div id="splash">
+  <div class="splash-petals" id="splashPetals"></div>
+  <div class="splash-logo">
+    <svg viewBox="0 0 100 100"><path d="M50 20 C55 8,72 8,75 22 C78 36,62 42,50 55 C38 42,22 36,25 22 C28 8,45 8,50 20 Z" fill="#e85d8a"/><circle cx="50" cy="60" r="6" fill="#d4a657"/></svg>
+  </div>
+  <div class="splash-title">🌸 ورد 🌸</div>
+  <div class="splash-sub">صفحة ببساطة لإعداد مسابقة معلم مساعد</div>
+  <div class="splash-presenter">✨ مقدم من مستر محمد سيد ✨</div>
+</div>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="logo-badge">
+      <svg viewBox="0 0 100 100"><path d="M50 20 C55 8,72 8,75 22 C78 36,62 42,50 55 C38 42,22 36,25 22 C28 8,45 8,50 20 Z" fill="#e85d8a"/><circle cx="50" cy="60" r="6" fill="#d4a657"/></svg>
+    </div>
+    <div class="brand">صفحة ببساطة
+      <span>مستر محمد سيد | مس نورهان ابراهيم</span>
+    </div>
+    <div class="axis-tag">الحاسب الآلي (2/5)</div>
+  </header>
+
+  <!-- ===================== INTRO ===================== -->
+  <div class="card" id="introScreen">
+    <h2>🌷 اختبار محاكاة - محور الحاسب الآلي - الاختبار الثاني</h2>
+    <p class="lead">اختبار محاكاة شامل لمحور الحاسب الآلي (الجزء الثاني من 5)، يغطي أساسيات الحاسوب ومكوناته، أنظمة التشغيل، الذاكرة والتخزين، وحدات الإدخال والإخراج، الشبكات والإنترنت، برامج الأوفيس، واختصارات لوحة المفاتيح. جاوب بتركيز وشوف نتيجتك فورًا مع الشرح لكل سؤال 🌸</p>
+    <div class="stat-row">
+      <div class="stat-chip"><div class="big-num">43</div><div class="lbl">سؤال</div></div>
+      <div class="stat-chip"><div class="big-num">18</div><div class="lbl">دقيقة</div></div>
+      <div class="stat-chip"><div class="big-num">25ث</div><div class="lbl">لكل سؤال</div></div>
+    </div>
+    <ul class="rules-list">
+      <li><span class="ic">🌸</span> الاختبار شامل لكل المحاور: رياضيات، حاسب آلي، معلومات عامة، لغة عربية، تربوي وكفايات سلوكية، وأسئلة صواب/خطأ.</li>
+      <li><span class="ic">🌸</span> هتلاقي فوق كل سؤال وسام صغير بيوضح المحور بتاعه.</li>
+      <li><span class="ic">🌸</span> كل سؤال له وقت محدد، وبعد اختيار إجابتك يظهر التصحيح تلقائيًا.</li>
+      <li><span class="ic">🌸</span> اضغط زر "الشرح" في أي وقت بعد الإجابة لمعرفة تفاصيل الإجابة الصحيحة.</li>
+      <li><span class="ic">🌸</span> في النهاية هتلاقي نتيجتك ومراجعة كاملة لكل إجاباتك.</li>
+      <li><span class="ic">🌸</span> بالتوفيق يا بطل/ة 💐</li>
+    </ul>
+    <button class="btn btn-primary" onclick="startQuiz()">ابدأ الاختبار 🌺</button>
+  </div>
+
+  <!-- ===================== QUIZ ===================== -->
+  <div id="quizScreen">
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="qCounter">سؤال 1 / 43</span>
+          <span id="qScoreLive">النقاط: 0</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+
+      <div class="timer-ring-wrap">
+        <div class="timer-ring">
+          <svg viewBox="0 0 64 64">
+            <circle class="timer-bg" cx="32" cy="32" r="27"></circle>
+            <circle class="timer-fg" id="timerFg" cx="32" cy="32" r="27"></circle>
+          </svg>
+          <div class="timer-num" id="timerNum">30</div>
+        </div>
+      </div>
+
+      <div class="section-tag" id="sectionTag"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="choices" id="choicesBox"></div>
+
+      <div class="feedback-banner" id="feedbackBanner"></div>
+      <div class="explain-box" id="explainBox"></div>
+
+      <div class="qnav">
+        <button class="btn btn-outline btn-small" id="explainBtn" onclick="toggleExplain()" disabled>💡 الشرح</button>
+        <button class="btn btn-primary btn-small" id="nextBtn" onclick="nextQuestion()" disabled>التالي ⟵</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RESULTS ===================== -->
+  <div class="card" id="resultScreen">
+    <h2 id="resultTitle">نتيجتك 🌷</h2>
+    <p id="resultMsg"></p>
+    <div class="ring-wrap">
+      <svg viewBox="0 0 190 190">
+        <defs>
+          <linearGradient id="gradRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e85d8a"/>
+            <stop offset="100%" stop-color="#d4a657"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="95" cy="95" r="82"></circle>
+        <circle class="ring-fg" id="ringFg" cx="95" cy="95" r="82"></circle>
+      </svg>
+      <div class="ring-center">
+        <div class="score-big" id="scoreBig">0%</div>
+        <div class="score-sm">نسبة الإجابات الصحيحة</div>
+      </div>
+    </div>
+    <div class="result-stats">
+      <div class="stat-chip"><div class="big-num" id="statCorrect">0</div><div class="lbl">إجابات صحيحة</div></div>
+      <div class="stat-chip"><div class="big-num" id="statWrong">0</div><div class="lbl">إجابات خاطئة</div></div>
+      <div class="stat-chip"><div class="big-num" id="statSkip">0</div><div class="lbl">لم تتم الإجابة</div></div>
+    </div>
+    <button class="btn btn-gold" style="margin-bottom:10px" onclick="toggleReview()">📋 مراجعة الإجابات</button>
+    <button class="btn btn-primary" onclick="restartQuiz()">إعادة الاختبار 🔄</button>
+    <div id="reviewList"></div>
+  </div>
+
+  <footer class="foot">
+    🌸 مقدم من صفحة ببساطة 🌸<br>
+    اعداد: مستر محمد سيد | مس نورهان ابراهيم<br>
+    لجميع التخصصات والمحاور
+  </footer>
+</div>
+
+<!-- ===================== FLOATING BUTTONS ===================== -->
+<div class="float-stack">
+  <button class="fab fab-heart" onclick="giftHearts()" title="هدية من مستر محمد">
+    <span class="fab-label">هدية من مستر محمد 💝</span>
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-10-9.1C.5 8.3 2.2 5 5.6 5c2 0 3.4 1 4.4 2.4C11 6 12.4 5 14.4 5c3.4 0 5.1 3.3 3.6 6.9C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <a class="fab fab-wa" href="https://wa.me/201505191893?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%B9%D8%B3%D9%83%D8%B1%20%D9%88%D8%A3%D8%AD%D8%B5%D9%84%20%D8%B9%D9%84%D9%89%20%D9%83%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%88%D8%B1%20🌸" target="_blank" title="اشترك في المعسكر">
+    <span class="fab-label">للاشتراك في المعسكر 🌸</span>
+    <svg viewBox="0 0 32 32" fill="#fff"><path d="M16.001 3C9.376 3 4 8.373 4 15c0 2.34.66 4.523 1.804 6.383L4 29l7.86-1.762A11.94 11.94 0 0016.001 27C22.626 27 28 21.627 28 15S22.626 3 16.001 3zm0 21.75c-2.02 0-3.9-.58-5.49-1.58l-.393-.24-4.66 1.045 1.023-4.53-.256-.407A9.71 9.71 0 016.25 15c0-5.376 4.375-9.75 9.751-9.75S25.75 9.624 25.75 15 21.377 24.75 16.001 24.75zm5.42-7.32c-.297-.148-1.755-.866-2.028-.965-.272-.099-.47-.148-.669.15-.198.297-.767.964-.94 1.163-.173.198-.347.223-.644.075-.297-.15-1.253-.462-2.387-1.474-.883-.788-1.48-1.76-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.148-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.075-.149-.669-1.614-.916-2.211-.242-.58-.487-.5-.669-.51h-.57c-.198 0-.52.075-.792.372-.272.297-1.04 1.017-1.04 2.481s1.064 2.878 1.212 3.076c.148.198 2.093 3.196 5.073 4.482.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.755-.717 2.003-1.41.247-.694.247-1.288.173-1.41-.074-.124-.272-.198-.57-.347z"/></svg>
+  </a>
+</div>
+
+<div id="heartOverlay"></div>
+<div class="gift-msg" id="giftMsg">
+  <div class="gm-title">💐 هدية من مستر محمد 💐</div>
+  <div class="gm-sub">ربنا يوفقك ويحققلك اللي في بالك 🌸</div>
+</div>
+
+<script>
+const QUESTIONS = [{"section": "أنظمة التشغيل والبرمجيات", "q": "النظام الذي يعمل به هاتف يستخدم Android يُصنف كـ:", "choices": ["نظام تشغيل (Android OS)", "متصفح إنترنت", "برنامج معالجة نصوص", "برنامج ضغط ملفات"], "correct": 0, "explanation": "أندرويد نظام تشغيل مخصص للأجهزة المحمولة كالهواتف الذكية والأجهزة اللوحية."}, {"section": "أساسيات الحاسوب ومكوناته", "q": "ما هو المعالج (CPU)؟", "choices": ["وحدة تخزين البيانات بشكل دائم", "جهاز لعرض الصور فقط", "جهاز لتوصيل الشبكة اللاسلكية", "وحدة معالجة البيانات وتنفيذ التعليمات في الحاسوب"], "correct": 3, "explanation": "المعالج هو المكون المسؤول عن تنفيذ تعليمات البرامج ومعالجة البيانات، ويُعد العقل المدبر للحاسوب."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "أي مما يلي يُعد برنامج نظام تشغيل؟", "choices": ["Word", "Windows", "Excel", "PowerPoint"], "correct": 1, "explanation": "Windows نظام تشغيل يدير موارد الجهاز، بينما البرامج الأخرى المذكورة تطبيقات مكتبية تعمل فوق نظام التشغيل."}, {"section": "الذاكرة والتخزين", "q": "ما الطريقة المستخدمة لزيادة مساحة الذاكرة الرئيسية في الحاسوب؟", "choices": ["زيادة سرعة الإنترنت", "تصغير حجم الشاشة", "زيادة حجم الرامات (RAM) المُركّبة", "تنصيب برنامج تصفح جديد"], "correct": 2, "explanation": "زيادة سعة ذاكرة الوصول العشوائي (بإضافة أو استبدال شرائح الرام) هي الوسيلة المباشرة لزيادة مساحة الذاكرة الرئيسية."}, {"section": "برامج الحاسب وامتدادات الملفات", "q": "يُستخدم برنامج Notepad بشكل أساسي لـ:", "choices": ["كتابة النصوص البسيطة غير المنسقة", "إنشاء عروض تقديمية", "تحرير الصور والرسومات", "إجراء العمليات الحسابية المعقدة"], "correct": 0, "explanation": "Notepad محرر نصوص بسيط بلا تنسيقات، يُستخدم لكتابة نصوص خام أو أكواد بسيطة."}, {"section": "الذاكرة والتخزين", "q": "أي أنواع الذاكرة التالية يُعد ذاكرة غير متطايرة (تحتفظ ببياناتها دون كهرباء)؟", "choices": ["RAM", "ROM", "ذاكرة الكاش", "الذاكرة الافتراضية"], "correct": 1, "explanation": "ذاكرة ROM ذاكرة غير متطايرة تحتفظ ببياناتها الأساسية حتى بعد فصل التيار الكهربائي."}, {"section": "برامج الحاسب وامتدادات الملفات", "q": "أي برنامج يُستخدم للرسم والتصميم الجرافيكي التطبيقي؟", "choices": ["Notepad", "Calculator", "Windows Media Player", "Photoshop"], "correct": 3, "explanation": "برنامج Photoshop من أشهر برامج تحرير الصور والتصميم الجرافيكي الاحترافي."}, {"section": "وحدات الإدخال والإخراج", "q": "ما اسم الشاشة التي تتعرف على لمسات المستخدم مباشرة؟", "choices": ["الشاشة الرقمية العادية", "شاشة العرض الليزري", "شاشة اللمس (Touch Screen)", "شاشة CRT"], "correct": 2, "explanation": "شاشة اللمس مصممة بتقنية خاصة تمكّنها من استشعار لمسات المستخدم واستخدامها كأوامر إدخال."}, {"section": "الشبكات والإنترنت والأمان", "q": "ما التفسير الصحيح لمصطلح \"البيانات الكبيرة\" (Big Data)؟", "choices": ["مجموعة بيانات ضخمة ومعقدة يصعب معالجتها بالأدوات التقليدية", "ملف نصي كبير الحجم فقط", "برنامج لتخزين الصور فقط", "نوع من أنواع الفيروسات"], "correct": 0, "explanation": "البيانات الكبيرة مصطلح يصف مجموعات البيانات الهائلة الحجم والتعقيد التي تتطلب أدوات وتقنيات متخصصة لتحليلها."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "زر Windows في شريط المهام يتيح الوصول إلى:", "choices": ["البرامج المثبتة فقط", "الإعدادات فقط", "جميع ما سبق (قائمة ابدأ، البرامج المثبتة، الإعدادات والبحث)", "البحث فقط"], "correct": 2, "explanation": "يفتح زر Windows قائمة ابدأ التي تجمع الوصول للبرامج والإعدادات وخاصية البحث في مكان واحد."}, {"section": "أساسيات الحاسوب ومكوناته", "q": "يرمز اختصار CPU إلى:", "choices": ["وحدة التحكم الجانبية", "وحدة الطاقة الرئيسية", "وحدة التخزين المركزية", "وحدة المعالجة المركزية (Central Processing Unit)"], "correct": 3, "explanation": "CPU اختصار لـ Central Processing Unit، وهي وحدة المعالجة المركزية المسؤولة عن تنفيذ التعليمات."}, {"section": "الشبكات والإنترنت والأمان", "q": "ما هو المتصفح (Browser)؟", "choices": ["برنامج لتحرير الصور", "برنامج يُستخدم لتصفح مواقع الإنترنت", "برنامج لتشغيل الفيديوهات فقط", "جهاز لتخزين البيانات"], "correct": 1, "explanation": "المتصفح برنامج يتيح للمستخدم الوصول إلى صفحات ومواقع الويب وعرضها والتفاعل معها."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "ما هو نظام التشغيل بشكل عام؟", "choices": ["برنامج يدير موارد الحاسوب ويشغّل البرامج الأخرى", "جهاز مادي يُركّب على اللوحة الأم", "برنامج لتصفح الإنترنت فقط", "خدمة تخزين سحابي فقط"], "correct": 0, "explanation": "نظام التشغيل هو الوسيط البرمجي بين المستخدم والعتاد، يدير الموارد ويشغّل التطبيقات الأخرى."}, {"section": "برامج الحاسب وامتدادات الملفات", "q": "أي مما يلي ليس برنامج تحرير صور؟", "choices": ["Photoshop", "GIMP", "Illustrator", "MS PowerPoint"], "correct": 3, "explanation": "MS PowerPoint برنامج عروض تقديمية أساسًا، بينما البرامج الأخرى مخصصة لتحرير وتصميم الصور."}, {"section": "الشبكات والإنترنت والأمان", "q": "الشبكة العالمية من الحواسيب المتصلة ببعضها البعض تُسمى:", "choices": ["الإنترانت الداخلية فقط", "الشبكة المحلية LAN فقط", "الإنترنت", "الشبكة اللاسلكية فقط"], "correct": 2, "explanation": "الإنترنت شبكة عالمية ضخمة تربط ملايين الحواسيب والأجهزة حول العالم ببعضها البعض."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "ما هو نظام التشغيل القديم الذي يعتمد على لوحة المفاتيح فقط ولا يدعم الواجهة الرسومية (GUI)؟", "choices": ["Windows 11", "DOS", "macOS", "Android"], "correct": 1, "explanation": "نظام DOS نظام تشغيل قديم يعتمد على إدخال الأوامر النصية عبر لوحة المفاتيح دون واجهة رسومية."}, {"section": "أساسيات الحاسوب ومكوناته", "q": "لتشغيل الحاسوب بشكل كامل وقابل للاستخدام يلزم تشغيل:", "choices": ["وحدة النظام والشاشة ونظام التشغيل معًا", "الشاشة فقط", "نظام التشغيل فقط دون عتاد", "لوحة المفاتيح فقط"], "correct": 0, "explanation": "تشغيل الحاسوب يتطلب توفر العتاد (وحدة النظام والشاشة) إلى جانب تحميل نظام التشغيل ليعمل الجهاز بشكل متكامل."}, {"section": "أساسيات الحاسوب ومكوناته", "q": "من أمثلة أجهزة الحاسب الآلي الشخصية المعروفة:", "choices": ["Adobe", "Oracle", "Compaq", "Cisco"], "correct": 2, "explanation": "Compaq شركة معروفة كانت من مصنّعي أجهزة الحاسب الشخصية، بينما الشركات الأخرى متخصصة في مجالات برمجية أو شبكية مختلفة."}, {"section": "أساسيات الحاسوب ومكوناته", "q": "في الحاسب، بعد إدخال البيانات يتم:", "choices": ["حذفها مباشرة دون معالجة", "معالجتها ثم تظهر النتائج على الشاشة", "تخزينها فقط دون معالجة", "إرسالها للطابعة مباشرة فقط"], "correct": 1, "explanation": "تمر البيانات بدورة: إدخال ثم معالجة عبر المعالج، ثم إخراج النتائج للمستخدم (على الشاشة أو غيرها)."}, {"section": "الشبكات والإنترنت والأمان", "q": "أي مما يلي ليس وحدة تخزين سحابي؟", "choices": ["Google Drive", "OneDrive", "Dropbox", "Microsoft Word"], "correct": 3, "explanation": "Microsoft Word برنامج معالجة نصوص وليس خدمة تخزين سحابي، بعكس الخدمات الثلاث الأخرى."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "نظام Mac الخاص بأجهزة Apple يُصنف كـ:", "choices": ["نظام تشغيل", "برنامج تصفح إنترنت", "برنامج معالجة نصوص", "جهاز طرفي خارجي"], "correct": 0, "explanation": "macOS هو نظام التشغيل الأساسي الذي تعمل به حواسيب Apple المكتبية والمحمولة."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "أي مما يلي ليس إصدارًا حقيقيًا من نظام تشغيل ويندوز؟", "choices": ["Windows XP", "Windows Vista", "Windows 11", "Windows XL"], "correct": 3, "explanation": "لا يوجد إصدار رسمي من ويندوز باسم \"XL\"؛ أما XP وVista و11 فهي إصدارات فعلية أصدرتها مايكروسوفت."}, {"section": "الذاكرة والتخزين", "q": "ما أهمية ذاكرة الوصول العشوائي (RAM) في الحاسوب؟", "choices": ["تخزين البيانات بشكل دائم لا يُمحى", "تحسين سرعة تشغيل البرامج من خلال تخزين البيانات المستخدمة مؤقتًا وسرعة الوصول إليها", "طباعة المستندات على الورق", "الاتصال المباشر بالإنترنت"], "correct": 1, "explanation": "كلما زادت سعة الرام المتاحة، زادت قدرة الجهاز على تشغيل عدة برامج بسلاسة وسرعة أكبر."}, {"section": "أساسيات الحاسوب ومكوناته", "q": "عدد أشرطة التمرير (Scroll Bars) الأساسية التي يمكن أن تظهر في النافذة:", "choices": ["1 فقط", "3", "2 (أفقي ورأسي)", "4"], "correct": 2, "explanation": "يمكن أن تظهر في النافذة شريطا تمرير: أفقي لليمين واليسار، ورأسي للأعلى والأسفل."}, {"section": "وحدات الإدخال والإخراج", "q": "يُطلق على النتائج المعروضة على شاشة الكمبيوتر اسم:", "choices": ["نسخة إلكترونية (Soft Copy)", "نسخة مطبوعة (Hard Copy)", "ملف تنفيذي", "نسخة احتياطية"], "correct": 0, "explanation": "ما يظهر على الشاشة يُسمى نسخة إلكترونية أو Soft Copy لأنه غير ملموس، بعكس الناتج الورقي من الطابعة."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "ما هي واجهة المستخدم (User Interface)؟", "choices": ["جهاز مادي يُركّب داخل الحاسوب", "الوسيلة التي يتفاعل بها المستخدم مع الحاسوب أو البرنامج", "برنامج لضغط الملفات", "نوع من أنواع الذاكرة"], "correct": 1, "explanation": "واجهة المستخدم هي الطبقة (رسومية أو نصية) التي يتفاعل من خلالها المستخدم مع النظام أو البرنامج."}, {"section": "الذاكرة والتخزين", "q": "الذاكرة الرئيسية (RAM) من حيث سعتها التخزينية تكون بشكل عام:", "choices": ["أكبر دائمًا من سعة القرص الصلب", "مساوية تمامًا لسعة القرص الصلب", "لا علاقة بينهما", "أصغر من سعة الذاكرة الثانوية (كالقرص الصلب)"], "correct": 3, "explanation": "سعة ذاكرة RAM عادة أقل بكثير من سعة وحدات التخزين الثانوية كالقرص الصلب المخصصة للتخزين طويل المدى."}, {"section": "الذاكرة والتخزين", "q": "ما أهمية ذاكرة القراءة فقط (ROM)؟", "choices": ["تخزين ملفات المستخدم المؤقتة فقط", "زيادة سرعة الاتصال بالإنترنت", "الاحتفاظ بالبرامج الأساسية اللازمة لتشغيل الجهاز حتى عند إيقاف التشغيل", "طباعة المستندات"], "correct": 2, "explanation": "تحتفظ ذاكرة ROM بالتعليمات الأساسية (مثل BIOS) اللازمة لبدء تشغيل الجهاز، ولا تُفقد بانقطاع الكهرباء."}, {"section": "الذاكرة والتخزين", "q": "الـ BIOS هو جزء من:", "choices": ["ذاكرة ROM", "ذاكرة RAM", "القرص الصلب", "ذاكرة الكاش"], "correct": 0, "explanation": "يُخزَّن برنامج BIOS على شريحة ذاكرة ROM في اللوحة الأم بحيث يبقى متاحًا دائمًا لبدء تشغيل الجهاز."}, {"section": "وحدات الإدخال والإخراج", "q": "عند توصيل جهاز عرض البيانات (بروجكتور) بالحاسب، يمكن عرض:", "choices": ["الصوت فقط", "الملفات النصية فقط", "الصور والنصوص وكل ما يظهر على شاشة الحاسوب", "لا يمكن عرض أي محتوى"], "correct": 2, "explanation": "جهاز البروجكتور يعرض على شاشة كبيرة كل ما يظهر على شاشة الحاسوب من صور ونصوص ومقاطع فيديو."}, {"section": "الذاكرة والتخزين", "q": "ما تعريف القرص الصلب الخارجي (External Hard Disk)؟", "choices": ["برنامج لتشغيل الحاسوب", "جهاز إدخال صوت", "نوع من أنواع الذاكرة المؤقتة", "جهاز تخزين بيانات يمكن توصيله بالحاسوب من الخارج"], "correct": 3, "explanation": "القرص الصلب الخارجي وحدة تخزين محمولة تُوصل بالحاسوب عبر منفذ USB غالبًا لنقل أو نسخ البيانات احتياطيًا."}, {"section": "أساسيات الحاسوب ومكوناته", "q": "ما الوظيفة الأساسية لوحدة المعالجة المركزية (CPU)؟", "choices": ["تخزين البيانات بشكل دائم فقط", "معالجة البيانات وتنفيذ التعليمات", "عرض الصور على الشاشة فقط", "تبريد مكونات الجهاز فقط"], "correct": 1, "explanation": "المعالج مسؤول عن تنفيذ تعليمات البرامج ومعالجة البيانات المدخلة لإنتاج النتائج المطلوبة."}, {"section": "الشبكات والإنترنت والأمان", "q": "ما هي الشبكة (Network)؟", "choices": ["مجموعة من الحواسيب والأجهزة المتصلة ببعضها البعض لتبادل البيانات والموارد", "برنامج لتحرير النصوص", "جهاز تخزين فردي مستقل", "نوع من أنواع الفيروسات"], "correct": 0, "explanation": "الشبكة تربط عدة أجهزة معًا (سلكيًا أو لاسلكيًا) لتمكينها من تبادل البيانات ومشاركة الموارد."}, {"section": "أساسيات الحاسوب ومكوناته", "q": "ما تعريف الحاسب الآلي (Computer)؟", "choices": ["جهاز ميكانيكي لا يحتاج كهرباء", "برنامج فقط دون مكونات مادية", "جهاز مخصص للطباعة فقط", "آلة إلكترونية تقوم بمعالجة البيانات وفق تعليمات محددة"], "correct": 3, "explanation": "الحاسب الآلي جهاز إلكتروني يستقبل البيانات (إدخال) ويعالجها وفق برامج محددة وينتج نتائج (إخراج)."}, {"section": "أساسيات الحاسوب ومكوناته", "q": "أي من التالي لا يوجد داخل وحدة المعالجة المركزية (CPU)؟", "choices": ["وحدة الحساب والمنطق (ALU)", "وحدة التحكم (Control Unit)", "الشاشة", "السجلات (Registers)"], "correct": 2, "explanation": "الشاشة جهاز إخراج خارجي منفصل، بينما ALU ووحدة التحكم والسجلات مكونات داخلية للمعالج."}, {"section": "وحدات الإدخال والإخراج", "q": "أي الأجهزة التالية تُعد وحدة إدخال وإخراج معًا؟", "choices": ["الطابعة فقط", "شاشة اللمس", "لوحة المفاتيح فقط", "الماسح الضوئي فقط"], "correct": 1, "explanation": "شاشة اللمس تجمع بين عرض المعلومات (إخراج) واستقبال لمسات المستخدم (إدخال) في جهاز واحد."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "ما الوظيفة الأساسية لنظام التشغيل؟", "choices": ["التحكم في عمليات الحاسب وإدارة موارده المختلفة", "تحرير النصوص فقط", "تصميم الرسومات فقط", "الاتصال بالإنترنت فقط"], "correct": 0, "explanation": "نظام التشغيل هو المسؤول عن إدارة موارد الجهاز (المعالج، الذاكرة، الأجهزة الطرفية) وتنسيق عمل البرامج."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "ما هي لغة البرمجة Python؟", "choices": ["نظام تشغيل مخصص للخوادم", "برنامج لتحرير الصور", "لغة برمجة عالية المستوى تُستخدم لتطوير البرامج والتطبيقات", "بروتوكول اتصال شبكي"], "correct": 2, "explanation": "Python لغة برمجة عالية المستوى معروفة بسهولة تعلمها وتُستخدم في تطوير تطبيقات متنوعة وتحليل البيانات."}, {"section": "الذاكرة والتخزين", "q": "ما وظيفة محرك الأقراص الضوئية (CD/DVD Drive)؟", "choices": ["تخزين البيانات بشكل مؤقت فقط", "قراءة وكتابة البيانات على الأقراص الضوئية", "توصيل الجهاز بالإنترنت", "تبريد المعالج"], "correct": 1, "explanation": "محرك الأقراص الضوئية جهاز يتيح قراءة البيانات من أقراص CD/DVD أو كتابتها عليها."}, {"section": "الذاكرة والتخزين", "q": "زيادة مساحة الذاكرة الرئيسية (RAM) يؤدي إلى تحسين:", "choices": ["جودة الطباعة فقط", "سرعة الإنترنت اللاسلكي فقط", "دقة ألوان الشاشة فقط", "أداء النظام وسرعة تشغيل البرامج"], "correct": 3, "explanation": "زيادة سعة الرام تسمح بتشغيل عدد أكبر من البرامج بسلاسة دون تباطؤ ملحوظ في أداء النظام."}, {"section": "الذاكرة والتخزين", "q": "عند حفظ ملفات المستخدم بشكل دائم، أين يتم تخزينها عادة؟", "choices": ["القرص الصلب (Hard Disk)", "ذاكرة الكاش المؤقتة", "ذاكرة الفيديو فقط", "ذاكرة المعالج المؤقتة"], "correct": 0, "explanation": "القرص الصلب هو وحدة التخزين الرئيسية طويلة المدى التي تُحفظ عليها ملفات المستخدم بشكل دائم."}, {"section": "الذاكرة والتخزين", "q": "التخزين المؤقت للبيانات أثناء تشغيل الجهاز هو وظيفة:", "choices": ["ذاكرة القراءة فقط (ROM)", "القرص الصلب", "الأقراص الضوئية", "الذاكرة العشوائية (RAM)"], "correct": 3, "explanation": "ذاكرة RAM هي المسؤولة عن التخزين المؤقت السريع للبيانات والبرامج أثناء تشغيل الجهاز."}, {"section": "أنظمة التشغيل والبرمجيات", "q": "أي مما يلي ليس نظام تشغيل؟", "choices": ["Windows", "WhatsApp", "Android", "iOS"], "correct": 1, "explanation": "WhatsApp تطبيق تواصل يعمل فوق نظام التشغيل، وليس نظام تشغيل بحد ذاته."}];
+const PER_Q_SECONDS = 25;
+
+let current = 0, score = 0, wrongCount = 0, answered = 0;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let timerInterval = null, timeLeft = PER_Q_SECONDS;
+const CIRC_SMALL = 2 * Math.PI * 27;
+const CIRC_BIG = 2 * Math.PI * 82;
+
+document.getElementById('timerFg').style.strokeDasharray = CIRC_SMALL;
+document.getElementById('ringFg').style.strokeDasharray = CIRC_BIG;
+
+/* ambient petals */
+function spawnAmbientPetals(){
+  const field = document.getElementById('petalField');
+  const emojis = ['🌸','🌷','🌺','💮','🏵️'];
+  for(let i=0;i<14;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.left = Math.random()*100+'vw';
+    p.style.setProperty('--drift', (Math.random()*120-60)+'px');
+    p.style.animationDuration = (10+Math.random()*10)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    p.style.fontSize = (14+Math.random()*14)+'px';
+    field.appendChild(p);
+  }
+}
+spawnAmbientPetals();
+
+/* splash petals */
+(function(){
+  const field = document.getElementById('splashPetals');
+  const emojis = ['🌸','🌷','💮','🏵️'];
+  for(let i=0;i<20;i++){
+    const p = document.createElement('div');
+    p.style.position='absolute'; p.style.top='-30px';
+    p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.left = Math.random()*100+'%';
+    p.style.fontSize = (16+Math.random()*16)+'px';
+    p.style.opacity = '.9';
+    p.style.animation = `fall ${3+Math.random()*2}s linear ${Math.random()*1.5}s 1`;
+    field.appendChild(p);
+  }
+})();
+
+function startQuiz(){
+  document.getElementById('introScreen').style.display='none';
+  document.getElementById('quizScreen').style.display='block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  document.getElementById('qCounter').textContent = `سؤال ${current+1} / ${QUESTIONS.length}`;
+  document.getElementById('qScoreLive').textContent = `النقاط: ${score}`;
+  document.getElementById('progressFill').style.width = (current/QUESTIONS.length*100)+'%';
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('sectionTag').textContent = '🌷 ' + q.section;
+
+  const letters = ['أ','ب','ج','د'];
+  const box = document.getElementById('choicesBox');
+  box.innerHTML='';
+  q.choices.forEach((choiceText, idx)=>{
+    const div = document.createElement('div');
+    div.className='choice';
+    div.dataset.idx = idx;
+    div.innerHTML = `<span class="letter">${letters[idx]}</span><span>${choiceText}</span>`;
+    div.onclick = ()=> selectAnswer(idx);
+    box.appendChild(div);
+  });
+
+  document.getElementById('feedbackBanner').className='feedback-banner';
+  document.getElementById('feedbackBanner').textContent='';
+  document.getElementById('explainBox').className='explain-box';
+  document.getElementById('explainBox').textContent = q.explanation || '';
+  document.getElementById('explainBtn').disabled = true;
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = (current===QUESTIONS.length-1) ? 'عرض النتيجة 🌷' : 'التالي ⟵';
+
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timeLeft = PER_Q_SECONDS;
+  updateTimerUI();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      if(userAnswers[current]===null){ selectAnswer(-1, true); }
+    }
+  },1000);
+}
+
+function updateTimerUI(){
+  const pct = timeLeft/PER_Q_SECONDS;
+  const offset = CIRC_SMALL * (1-pct);
+  const fg = document.getElementById('timerFg');
+  fg.style.strokeDashoffset = offset;
+  fg.style.stroke = timeLeft<=5 ? 'var(--red-no)' : 'var(--rose)';
+  document.getElementById('timerNum').textContent = Math.max(timeLeft,0);
+}
+
+function selectAnswer(idx, timedOut){
+  if(userAnswers[current]!==null) return;
+  clearInterval(timerInterval);
+  const q = QUESTIONS[current];
+  userAnswers[current] = idx;
+  answered++;
+
+  const boxes = document.querySelectorAll('.choice');
+  boxes.forEach(b=>{
+    b.classList.add('disabled');
+    const i = parseInt(b.dataset.idx);
+    if(i===q.correct) b.classList.add('correct');
+    else if(i===idx) b.classList.add('wrong');
+  });
+
+  const banner = document.getElementById('feedbackBanner');
+  if(idx===q.correct){
+    score++;
+    banner.className='feedback-banner ok show';
+    banner.textContent='✅ إجابة صحيحة! أحسنت 🌸';
+  } else {
+    wrongCount++;
+    banner.className='feedback-banner no show';
+    banner.textContent = timedOut ? '⏰ انتهى الوقت! الإجابة الصحيحة موضحة بالأخضر' : '❌ إجابة خاطئة، الإجابة الصحيحة موضحة بالأخضر';
+  }
+
+  document.getElementById('explainBtn').disabled = false;
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('qScoreLive').textContent = `النقاط: ${score}`;
+}
+
+function toggleExplain(){
+  document.getElementById('explainBox').classList.toggle('show');
+}
+
+function nextQuestion(){
+  if(current < QUESTIONS.length-1){
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults(){
+  clearInterval(timerInterval);
+  document.getElementById('quizScreen').style.display='none';
+  document.getElementById('resultScreen').style.display='block';
+  document.getElementById('progressFill').style.width='100%';
+
+  const skip = QUESTIONS.length - answered;
+  const pct = Math.round((score/QUESTIONS.length)*100);
+  document.getElementById('statCorrect').textContent = score;
+  document.getElementById('statWrong').textContent = wrongCount;
+  document.getElementById('statSkip').textContent = skip;
+  document.getElementById('scoreBig').textContent = pct+'%';
+
+  let title, msg;
+  if(pct>=85){title='ممتاز! 🌟'; msg='مستوى رائع جدًا، استمر على هذا الأداء 🌸';}
+  else if(pct>=65){title='جيد جدًا 👏'; msg='أداء كويس، شوية مذاكرة كمان وهتبقى أحسن 🌷';}
+  else if(pct>=45){title='لا بأس 💪'; msg='محتاج مراجعة أكتر للمحور ده، متستسلمش 🌺';}
+  else {title='ذاكر أكتر 📚'; msg='راجع الشرح كويس وحاول تاني، إنت هتوصل 🌸';}
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultMsg').textContent = msg;
+
+  const ringOffset = CIRC_BIG * (1 - pct/100);
+  setTimeout(()=>{ document.getElementById('ringFg').style.strokeDashoffset = ringOffset; }, 100);
+
+  buildReview();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function buildReview(){
+  const letters = ['أ','ب','ج','د'];
+  const list = document.getElementById('reviewList');
+  list.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const ua = userAnswers[i];
+    const isCorrect = ua===q.correct;
+    const div = document.createElement('div');
+    div.className='review-item';
+    let userAnsText = (ua===null||ua===-1) ? 'لم تتم الإجابة' : `${letters[ua]}. ${q.choices[ua]}`;
+    div.innerHTML = `
+      <div class="section-tag" style="margin-bottom:8px">🌷 ${q.section}</div>
+      <div class="rq">${i+1}. ${q.q}</div>
+      <div class="ra ${isCorrect?'correct':'wrong'}">إجابتك: ${userAnsText}</div>
+      ${!isCorrect ? `<div class="ra correct">الإجابة الصحيحة: ${letters[q.correct]}. ${q.choices[q.correct]}</div>` : ''}
+      <div class="rexp"><b>💡 الشرح:</b> ${q.explanation}</div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function toggleReview(){
+  document.getElementById('reviewList').classList.toggle('show');
+}
+
+function restartQuiz(){
+  current=0; score=0; wrongCount=0; answered=0;
+  userAnswers = new Array(QUESTIONS.length).fill(null);
+  document.getElementById('resultScreen').style.display='none';
+  document.getElementById('reviewList').classList.remove('show');
+  document.getElementById('introScreen').style.display='block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* heart / flower gift celebration */
+function giftHearts(){
+  const overlay = document.getElementById('heartOverlay');
+  overlay.classList.add('show');
+  const emojis = ['💖','💕','🌸','🌷','💐','💗','🏵️'];
+  for(let i=0;i<36;i++){
+    const el = document.createElement('div');
+    el.className='flyheart';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left = (5+Math.random()*90)+'vw';
+    el.style.fontSize = (18+Math.random()*22)+'px';
+    el.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    el.style.setProperty('--rot',(Math.random()*360)+'deg');
+    el.style.animationDuration=(2.4+Math.random()*1.6)+'s';
+    el.style.animationDelay=(Math.random()*.6)+'s';
+    overlay.appendChild(el);
+  }
+  const gm = document.getElementById('giftMsg');
+  gm.classList.add('show');
+  setTimeout(()=>{ gm.classList.remove('show'); }, 2600);
+  setTimeout(()=>{ overlay.classList.remove('show'); overlay.innerHTML=''; }, 4200);
+}
+</script>
+</body>
+</html>
